@@ -12,6 +12,9 @@
   <meta property="og:description" content="Shop men's clothing, casual wear, watches, and fashion accessories at Golden Fashion. Browse the collection and order through WhatsApp.">
   <meta property="og:url" content="https://golden-fashion.github.io/golen-fashion/">
   <meta property="og:locale" content="en_GH">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
   <title>Golden Fashion | Style with a golden touch</title>
   <style>
     :root {
@@ -496,6 +499,27 @@
       margin: 4px;
     }
 
+    .install-prompt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 22px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .install-prompt p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .install-status {
+      color: var(--gold-light) !important;
+    }
+
     @media (max-width: 640px) {
       .site-header {
         align-items: flex-start;
@@ -551,6 +575,11 @@
       .cart-actions,
       .cart-actions .button {
         width: 100%;
+      }
+
+      .install-prompt {
+        flex-direction: column;
+        gap: 10px;
       }
     }
 
@@ -621,6 +650,11 @@
     <p>© <span id="current-year"></span> Golden Fashion</p>
     <p>Made for your golden moments.</p>
   </footer>
+  <aside class="install-prompt" aria-label="Install Golden Fashion">
+    <p>Add Golden Fashion to your device for quick access.</p>
+    <button class="button" id="install-button" type="button">Install app</button>
+    <p class="install-status" id="install-status" role="status" aria-live="polite"></p>
+  </aside>
 
   <script>
     // Replace this with your WhatsApp number, including country code and digits only.
@@ -753,6 +787,9 @@
     const cartTotal = document.getElementById("cart-total");
     const checkoutButton = document.getElementById("checkout-button");
     const statusMessage = document.getElementById("status-message");
+    const installButton = document.getElementById("install-button");
+    const installStatus = document.getElementById("install-status");
+    let deferredInstallPrompt = null;
     const productById = new Map(products.map(product => [product.id, product]));
 
     function formatPrice(amount) {
@@ -1147,8 +1184,47 @@
     checkoutButton.addEventListener("click", orderOnWhatsApp);
     document.getElementById("current-year").textContent = String(new Date().getFullYear());
 
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) {
+        const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+        installStatus.textContent = isAppleMobile
+          ? "To install, tap Share in your browser, then choose Add to Home Screen."
+          : "Open your browser menu and choose Install app or Add to Home Screen.";
+        return;
+      }
+
+      const installPrompt = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        await installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        installStatus.textContent = choice.outcome === "accepted"
+          ? "Golden Fashion is being installed."
+          : "Installation was canceled. You can try again from your browser menu.";
+      } catch (error) {
+        console.error("App installation prompt failed:", error);
+        installStatus.textContent = "The install prompt could not open. Try your browser menu instead.";
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installButton.disabled = true;
+      installStatus.textContent = "Golden Fashion is installed on your device.";
+    });
+
     renderProducts();
     renderCart();
+
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register("./sw.js").catch(error => {
+        console.error("Service worker registration failed:", error);
+      });
+    }
   </script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#11100d"/>
+  <rect x="22" y="22" width="468" height="468" rx="94" fill="none" stroke="#e5bd64" stroke-width="8"/>
+  <path d="M256 86 283 169 371 169 300 220 327 304 256 252 185 304 212 220 141 169 229 169Z" fill="#e5bd64"/>
+  <text x="256" y="406" fill="#f7f3e9" font-family="Arial, sans-serif" font-size="124" font-weight="700" letter-spacing="-8" text-anchor="middle">GF</text>
+</svg>
