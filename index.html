@@ -318,6 +318,30 @@
       font-size: 0.9rem;
     }
 
+    .product-size,
+    .cart-size-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .product-size {
+      margin-bottom: 14px;
+    }
+
+    .product-size select,
+    .cart-size-select {
+      min-height: 40px;
+      padding: 7px 10px;
+      color: var(--text);
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+    }
+
     .product-bottom {
       display: flex;
       align-items: center;
@@ -602,12 +626,14 @@
     // Replace this with your WhatsApp number, including country code and digits only.
     const WHATSAPP_PHONE = "233245904914";
     const STORAGE_KEY = "golden-fashion-cart";
+    const CLOTHING_SIZES = ["L", "XL", "XXL"];
     const products = [
       {
         id: "digital-print-casual-cardigan-set",
         name: "Digital Print Men's Casual Sport Cardigan Button Short Sleeve and Long Pants Set",
         description: "Summer casual set with a regular fit, featuring a button cardigan top and matching long pants for daily wear.",
         price: 350,
+        sizes: CLOTHING_SIZES,
         image: "assets/digital-print-cardigan-set.avif",
         alt: "Digital print men's casual sport cardigan button short-sleeve and long pants set"
       },
@@ -616,6 +642,7 @@
         name: "Men's Retro Ethnic Style Short Sleeve Shirt and Long Pants Suit",
         description: "A casual 2-piece set with a retro ethnic-style lapel cardigan top and elastic-waist trousers, suitable for daily commutes and vacations.",
         price: 350,
+        sizes: CLOTHING_SIZES,
         image: "assets/mens-retro-ethnic-two-piece-set.avif",
         alt: "Men's retro ethnic-style short-sleeve shirt and long pants 2-piece set"
       },
@@ -648,6 +675,7 @@
         name: "Retro City Print Polo Shirt",
         description: "Horizontal city-letter print with a contrast collar, designed for relaxed summer and casual wear.",
         price: 250,
+        sizes: CLOTHING_SIZES,
         image: "assets/retro-city-polo-shirt.avif",
         alt: "Retro city-print polo shirt with contrast collar"
       },
@@ -656,6 +684,7 @@
         name: "Men's Life Rope Knot T-Shirt",
         description: "A casual summer T-shirt featuring a life rope knot design.",
         price: 100,
+        sizes: CLOTHING_SIZES,
         image: "assets/mens-life-rope-knot-tshirt.avif",
         alt: "Men's casual summer T-shirt with life rope knot design"
       },
@@ -664,6 +693,7 @@
         name: "Men's Letter Print Oversized T-Shirt",
         description: "A loose, oversized short-sleeve tee with a trendy letter print, designed for comfortable casual wear in every season.",
         price: 110,
+        sizes: CLOTHING_SIZES,
         image: "assets/mens-letter-print-oversized-tshirt.avif",
         alt: "Men's trendy letter-print loose oversized short-sleeve T-shirt"
       },
@@ -672,6 +702,7 @@
         name: "Men's Vintage Wildcat Graphic T-Shirt",
         description: "A short-sleeve street-style tee with a leaping wildcat silhouette and bold stacked lettering, suitable for everyday outings and gatherings.",
         price: 125,
+        sizes: CLOTHING_SIZES,
         image: "assets/mens-vintage-wildcat-graphic-tshirt.avif",
         alt: "Men's vintage leaping wildcat silhouette and bold letter-print T-shirt"
       },
@@ -680,6 +711,7 @@
         name: "Men's Crew Neck Long Sleeve T-Shirt and Jogger Pants Set",
         description: "A breathable, comfortable two-piece sportswear set with a simple crew-neck long-sleeve top and jogger pants for daily sporty casual wear.",
         price: 350,
+        sizes: CLOTHING_SIZES,
         image: "assets/mens-crew-neck-jogger-set.avif",
         alt: "Men's crew-neck long-sleeve T-shirt and jogger pants 2-piece set"
       },
@@ -688,6 +720,7 @@
         name: "Men's Versatile Casual Polo Shirt",
         description: "A summer polo with a lapel collar for daily commutes and casual wear on any occasion.",
         price: 160,
+        sizes: CLOTHING_SIZES,
         images: [
           { src: "assets/mens-versatile-polo-1.avif", alt: "Men's versatile casual polo shirt, product view 1" },
           { src: "assets/mens-versatile-polo-2.avif", alt: "Men's versatile casual polo shirt, product view 2" },
@@ -699,6 +732,7 @@
         name: "Men's 1898 Letter Print Lapel Polo",
         description: "Vintage streetwear short-sleeve polo with an 1898 letter print and No. 23 badge embellishment.",
         price: 135,
+        sizes: CLOTHING_SIZES,
         image: "assets/mens-1898-letter-print-lapel-polo.avif",
         alt: "Men's 1898 letter-print lapel polo with No. 23 badge embellishment"
       },
@@ -707,6 +741,7 @@
         name: "Personalized BOSS Commuting and Dating Top",
         description: "A versatile, skin-friendly top designed for commuting, dating, and multiple everyday scenarios.",
         price: 121,
+        sizes: CLOTHING_SIZES,
         image: "assets/boss-personalized-comfort-top.avif",
         alt: "Personalized BOSS comfortable top for commuting and everyday wear"
       }
@@ -731,13 +766,25 @@
           return [];
         }
 
-        return savedCart.filter(item =>
+        const validItems = savedCart.filter(item =>
           item &&
           productById.has(item.id) &&
           Number.isInteger(item.quantity) &&
           item.quantity > 0 &&
           item.quantity <= 99
         );
+
+        return validItems.map(item => {
+          const product = productById.get(item.id);
+          if (product.sizes) {
+            return {
+              id: item.id,
+              size: product.sizes.includes(item.size) ? item.size : "",
+              quantity: item.quantity
+            };
+          }
+          return { id: item.id, quantity: item.quantity };
+        });
       } catch (error) {
         console.warn("The saved cart could not be read.", error);
         return [];
@@ -784,6 +831,39 @@
         description.className = "product-description";
         description.textContent = product.description;
 
+        info.append(name, description);
+        if (product.sizes) {
+          const sizeLabel = document.createElement("label");
+          sizeLabel.className = "product-size";
+          sizeLabel.htmlFor = "size-" + product.id;
+
+          const sizeText = document.createElement("span");
+          sizeText.textContent = "Size";
+
+          const sizeSelect = document.createElement("select");
+          sizeSelect.className = "size-select";
+          sizeSelect.id = "size-" + product.id;
+          sizeSelect.dataset.productId = product.id;
+          sizeSelect.setAttribute("aria-label", "Choose size for " + product.name);
+
+          const placeholder = document.createElement("option");
+          placeholder.value = "";
+          placeholder.textContent = "Choose size";
+          placeholder.disabled = true;
+          placeholder.selected = true;
+          sizeSelect.append(placeholder);
+
+          product.sizes.forEach(size => {
+            const option = document.createElement("option");
+            option.value = size;
+            option.textContent = size;
+            sizeSelect.append(option);
+          });
+
+          sizeLabel.append(sizeText, sizeSelect);
+          info.append(sizeLabel);
+        }
+
         const bottom = document.createElement("div");
         bottom.className = "product-bottom";
 
@@ -799,7 +879,7 @@
         addButton.setAttribute("aria-label", "Add " + product.name + " to bag");
 
         bottom.append(price, addButton);
-        info.append(name, description, bottom);
+        info.append(bottom);
         card.append(imageGallery, info);
         productList.append(card);
       });
@@ -817,7 +897,7 @@
         cartItems.append(emptyMessage);
       }
 
-      cart.forEach(item => {
+      cart.forEach((item, index) => {
         const product = productById.get(item.id);
         if (!product) {
           return;
@@ -839,17 +919,47 @@
         price.textContent = formatPrice(product.price) + " each · " + formatPrice(lineTotal);
         details.append(name, price);
 
+        if (product.sizes) {
+          const sizeLabel = document.createElement("label");
+          sizeLabel.className = "cart-size-label";
+          sizeLabel.htmlFor = "cart-size-" + index;
+          sizeLabel.textContent = "Size";
+
+          const sizeSelect = document.createElement("select");
+          sizeSelect.className = "cart-size-select";
+          sizeSelect.id = "cart-size-" + index;
+          sizeSelect.dataset.action = "size";
+          sizeSelect.dataset.cartIndex = String(index);
+          sizeSelect.setAttribute("aria-label", "Choose size for " + product.name);
+
+          const placeholder = document.createElement("option");
+          placeholder.value = "";
+          placeholder.textContent = "Choose size";
+          placeholder.disabled = true;
+          sizeSelect.append(placeholder);
+
+          product.sizes.forEach(size => {
+            const option = document.createElement("option");
+            option.value = size;
+            option.textContent = size;
+            sizeSelect.append(option);
+          });
+          sizeSelect.value = item.size;
+          sizeLabel.append(sizeSelect);
+          details.append(sizeLabel);
+        }
+
         const quantityControl = document.createElement("div");
         quantityControl.className = "quantity-control";
-        quantityControl.setAttribute("aria-label", "Quantity for " + product.name);
+        quantityControl.setAttribute("aria-label", "Quantity for " + product.name + (item.size ? " size " + item.size : ""));
 
         const decrease = document.createElement("button");
         decrease.className = "quantity-button";
         decrease.type = "button";
         decrease.dataset.action = "decrease";
-        decrease.dataset.productId = product.id;
+        decrease.dataset.cartIndex = String(index);
         decrease.textContent = "−";
-        decrease.setAttribute("aria-label", "Decrease " + product.name + " quantity");
+        decrease.setAttribute("aria-label", "Decrease " + product.name + (item.size ? " size " + item.size : "") + " quantity");
 
         const quantity = document.createElement("span");
         quantity.textContent = String(item.quantity);
@@ -859,9 +969,9 @@
         increase.className = "quantity-button";
         increase.type = "button";
         increase.dataset.action = "increase";
-        increase.dataset.productId = product.id;
+        increase.dataset.cartIndex = String(index);
         increase.textContent = "+";
-        increase.setAttribute("aria-label", "Increase " + product.name + " quantity");
+        increase.setAttribute("aria-label", "Increase " + product.name + (item.size ? " size " + item.size : "") + " quantity");
         increase.disabled = item.quantity >= 99;
 
         quantityControl.append(decrease, quantity, increase);
@@ -870,9 +980,9 @@
         remove.className = "remove-button";
         remove.type = "button";
         remove.dataset.action = "remove";
-        remove.dataset.productId = product.id;
+        remove.dataset.cartIndex = String(index);
         remove.textContent = "Remove";
-        remove.setAttribute("aria-label", "Remove " + product.name + " from bag");
+        remove.setAttribute("aria-label", "Remove " + product.name + (item.size ? " size " + item.size : "") + " from bag");
 
         row.append(details, quantityControl, remove);
         cartItems.append(row);
@@ -881,59 +991,106 @@
       cartCount.textContent = String(itemCount);
       cartCount.setAttribute("aria-label", itemCount + (itemCount === 1 ? " item" : " items") + " in cart");
       cartTotal.textContent = formatPrice(total);
-      checkoutButton.disabled = itemCount === 0;
+      const missingSize = cart.some(item => {
+        const product = productById.get(item.id);
+        return product && product.sizes && !product.sizes.includes(item.size);
+      });
+      checkoutButton.disabled = itemCount === 0 || missingSize;
       saveCart();
     }
 
-    function addToCart(productId) {
+    function addToCart(productId, size) {
       const product = productById.get(productId);
       if (!product) {
-        return;
+        return false;
       }
 
-      const item = cart.find(cartItem => cartItem.id === productId);
+      if (product.sizes && !product.sizes.includes(size)) {
+        statusMessage.textContent = "Choose a size for " + product.name + " before adding it to your bag.";
+        return false;
+      }
+
+      const item = cart.find(cartItem =>
+        cartItem.id === productId &&
+        (!product.sizes || cartItem.size === size)
+      );
       if (item) {
         if (item.quantity >= 99) {
-          statusMessage.textContent = "You can add up to 99 of " + product.name + ".";
-          return;
+          statusMessage.textContent = "You can add up to 99 of " + product.name + (size ? " in size " + size : "") + ".";
+          return false;
         }
         item.quantity += 1;
       } else {
-        cart.push({ id: productId, quantity: 1 });
+        cart.push(product.sizes
+          ? { id: productId, size: size, quantity: 1 }
+          : { id: productId, quantity: 1 }
+        );
       }
 
-      statusMessage.textContent = product.name + " added to your bag.";
+      statusMessage.textContent = product.name + (size ? " (Size " + size + ")" : "") + " added to your bag.";
       renderCart();
+      return true;
     }
 
-    function updateQuantity(productId, action) {
-      const item = cart.find(cartItem => cartItem.id === productId);
+    function updateQuantity(cartIndex, action) {
+      const item = cart[cartIndex];
       if (!item) {
         return;
       }
 
+      const product = productById.get(item.id);
+      const itemName = product.name + (item.size ? " (Size " + item.size + ")" : "");
       if (action === "increase") {
-        item.quantity = Math.min(item.quantity + 1, 99);
-        statusMessage.textContent = productById.get(productId).name + " quantity increased.";
+        if (item.quantity >= 99) {
+          statusMessage.textContent = "You can add up to 99 of " + itemName + ".";
+          return;
+        }
+        item.quantity += 1;
+        statusMessage.textContent = itemName + " quantity increased.";
       } else if (action === "decrease") {
         item.quantity -= 1;
         if (item.quantity <= 0) {
-          cart = cart.filter(cartItem => cartItem.id !== productId);
-          statusMessage.textContent = productById.get(productId).name + " removed from your bag.";
+          cart.splice(cartIndex, 1);
+          statusMessage.textContent = itemName + " removed from your bag.";
         } else {
-          statusMessage.textContent = productById.get(productId).name + " quantity decreased.";
+          statusMessage.textContent = itemName + " quantity decreased.";
         }
       } else if (action === "remove") {
-        cart = cart.filter(cartItem => cartItem.id !== productId);
-        statusMessage.textContent = productById.get(productId).name + " removed from your bag.";
+        cart.splice(cartIndex, 1);
+        statusMessage.textContent = itemName + " removed from your bag.";
       }
 
+      renderCart();
+    }
+
+    function updateItemSize(cartIndex, size) {
+      const item = cart[cartIndex];
+      if (!item) {
+        return;
+      }
+
+      const product = productById.get(item.id);
+      if (!product || !product.sizes || !product.sizes.includes(size)) {
+        return;
+      }
+
+      item.size = size;
+      statusMessage.textContent = product.name + " size updated to " + size + ".";
       renderCart();
     }
 
     function orderOnWhatsApp() {
       if (cart.length === 0) {
         statusMessage.textContent = "Add a product to your bag before placing an order.";
+        return;
+      }
+
+      const missingSize = cart.some(item => {
+        const product = productById.get(item.id);
+        return product && product.sizes && !product.sizes.includes(item.size);
+      });
+      if (missingSize) {
+        statusMessage.textContent = "Choose a size for each clothing item before placing your order.";
         return;
       }
 
@@ -944,7 +1101,8 @@
 
       const lines = cart.map(item => {
         const product = productById.get(item.id);
-        return product.name + " × " + item.quantity + " — " + formatPrice(product.price * item.quantity);
+        const size = item.size ? " (Size " + item.size + ")" : "";
+        return product.name + size + " × " + item.quantity + " — " + formatPrice(product.price * item.quantity);
       });
       const total = cart.reduce((sum, item) => {
         return sum + productById.get(item.id).price * item.quantity;
@@ -961,16 +1119,28 @@
     }
 
     productList.addEventListener("click", event => {
-      const button = event.target.closest("[data-product-id]");
+      const button = event.target.closest("button[data-product-id]");
       if (button && productList.contains(button)) {
-        addToCart(button.dataset.productId);
+        const card = button.closest(".product");
+        const sizeSelect = card.querySelector("select.size-select");
+        const added = addToCart(button.dataset.productId, sizeSelect ? sizeSelect.value : undefined);
+        if (!added && sizeSelect) {
+          sizeSelect.focus();
+        }
       }
     });
 
     cartItems.addEventListener("click", event => {
-      const button = event.target.closest("[data-action]");
+      const button = event.target.closest("button[data-action]");
       if (button && cartItems.contains(button)) {
-        updateQuantity(button.dataset.productId, button.dataset.action);
+        updateQuantity(Number(button.dataset.cartIndex), button.dataset.action);
+      }
+    });
+
+    cartItems.addEventListener("change", event => {
+      const sizeSelect = event.target.closest("select[data-action='size']");
+      if (sizeSelect && cartItems.contains(sizeSelect)) {
+        updateItemSize(Number(sizeSelect.dataset.cartIndex), sizeSelect.value);
       }
     });
 
