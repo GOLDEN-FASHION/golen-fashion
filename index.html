@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100d">
+  <meta name="description" content="Discover elegant dresses, shoes, bags, and accessories at Golden Fashion.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Golden Fashion | Style with a golden touch">
+  <meta property="og:description" content="Discover elegant dresses, shoes, bags, and accessories at Golden Fashion.">
+  <meta property="og:locale" content="en_GH">
+  <title>Golden Fashion | Style with a golden touch</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #11100d;
+      --surface: #1b1915;
+      --surface-raised: #24211b;
+      --text: #f7f3e9;
+      --muted: #b7b0a2;
+      --gold: #e5bd64;
+      --gold-light: #f3d993;
+      --border: rgba(229, 189, 100, 0.22);
+      --radius: 18px;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -50px;
+      left: 16px;
+      z-index: 10;
+      padding: 10px 14px;
+      color: var(--background);
+      background: var(--gold-light);
+      border-radius: 8px;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px max(5vw, 20px);
+      background: rgba(17, 16, 13, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 3vw, 34px);
+    }
+
+    .site-nav a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--gold-light);
+    }
+
+    .cart-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-count {
+      display: inline-grid;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      place-items: center;
+      color: var(--background);
+      background: var(--gold);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 510px;
+      padding: 90px max(8vw, 24px);
+      place-items: center start;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 78% 45%, rgba(181, 133, 49, 0.22), transparent 38%),
+        linear-gradient(115deg, #211d16 0%, #171510 54%, #11100d 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: 50%;
+      right: 7%;
+      width: min(34vw, 390px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(229, 189, 100, 0.24);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(229, 189, 100, 0.035), 0 0 0 70px rgba(229, 189, 100, 0.025);
+      content: "";
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 600px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.8rem, 7vw, 5.3rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      margin: 22px 0 30px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      color: #17130b;
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .button:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .button-secondary {
+      color: var(--gold-light);
+      background: transparent;
+      border-color: var(--border);
+    }
+
+    .button-secondary:hover {
+      color: var(--background);
+      background: var(--gold-light);
+    }
+
+    main {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .products-section {
+      padding: 76px 0 90px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2,
+    .cart-heading h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 22px;
+    }
+
+    .product {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .product:hover {
+      border-color: var(--border);
+      transform: translateY(-4px);
+    }
+
+    .product img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      object-fit: cover;
+      background: var(--surface-raised);
+    }
+
+    .product-image-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      overflow: hidden;
+      background: var(--surface-raised);
+    }
+
+    .product-image-gallery.single {
+      grid-template-columns: 1fr;
+    }
+
+    .product-image-gallery img {
+      aspect-ratio: 1;
+    }
+
+    .product-info {
+      padding: 18px;
+    }
+
+    .product-info h3 {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+    }
+
+    .product-description {
+      min-height: 44px;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price {
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .add-button {
+      min-height: 42px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+    }
+
+    .cart-section {
+      margin-bottom: 80px;
+      padding: clamp(22px, 5vw, 42px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .cart-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .cart-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cart-items {
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .empty-cart {
+      margin: 0;
+      padding: 24px 0;
+      color: var(--muted);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .cart-item-name {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .cart-item-price {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .quantity-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .quantity-button,
+    .remove-button {
+      color: var(--gold-light);
+      background: transparent;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .quantity-button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .quantity-button:hover,
+    .remove-button:hover {
+      background: rgba(229, 189, 100, 0.12);
+    }
+
+    .remove-button {
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+    }
+
+    .cart-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+    }
+
+    .cart-total-label {
+      color: var(--muted);
+    }
+
+    .cart-total {
+      margin: 0;
+      color: var(--gold-light);
+      font-size: 1.45rem;
+    }
+
+    .cart-actions {
+      display: flex;
+      justify-content: end;
+    }
+
+    .cart-actions .button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status-message {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+    }
+
+    .site-footer {
+      padding: 28px 20px;
+      color: var(--muted);
+      background: #0b0a08;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .site-footer p {
+      margin: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 20px;
+      }
+
+      .site-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .site-nav a {
+        font-size: 0.86rem;
+      }
+
+      .hero {
+        min-height: 440px;
+        padding-top: 70px;
+        padding-bottom: 70px;
+      }
+
+      .hero::after {
+        right: -24%;
+        width: 70vw;
+        opacity: 0.5;
+      }
+
+      .section-heading,
+      .cart-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .cart-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+      }
+
+      .cart-item .remove-button {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+
+      .cart-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .cart-actions,
+      .cart-actions .button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Golden Fashion home">GOLDEN FASHION</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#products">Shop</a>
+      <a class="cart-nav" href="#cart">My bag <span class="cart-count" id="cart-count" aria-label="0 items in cart">0</span></a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <p class="eyebrow">A little luxury, every day</p>
+      <h1 id="hero-title">Style with a <span>golden</span> touch.</h1>
+      <p class="hero-copy">Discover thoughtfully chosen fashion for the moments that make you feel your best.</p>
+      <a class="button" href="#products">Explore the collection</a>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <section class="products-section" id="products" aria-labelledby="products-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Golden favorites</p>
+          <h2 id="products-title">The collection</h2>
+        </div>
+        <p>Find your next favorite piece.</p>
+      </div>
+      <div class="product-list" id="product-list"></div>
+    </section>
+
+    <section class="cart-section" id="cart" aria-labelledby="cart-title">
+      <div class="cart-heading">
+        <div>
+          <p class="eyebrow">Your picks</p>
+          <h2 id="cart-title">Shopping bag</h2>
+        </div>
+        <p id="cart-description">Your selected pieces, all in one place.</p>
+      </div>
+      <div class="cart-items" id="cart-items" aria-live="polite"></div>
+      <div class="cart-summary">
+        <span class="cart-total-label">Total</span>
+        <p class="cart-total" id="cart-total">GH₵ 0</p>
+      </div>
+      <div class="cart-actions">
+        <button class="button" id="checkout-button" type="button">Order on WhatsApp</button>
+      </div>
+      <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="current-year"></span> Golden Fashion</p>
+    <p>Made for your golden moments.</p>
+  </footer>
+
+  <script>
+    // Replace this with your WhatsApp number, including country code and digits only.
+    const WHATSAPP_PHONE = "233245904914";
+    const STORAGE_KEY = "golden-fashion-cart";
+    const products = [
+      {
+        id: "digital-print-casual-cardigan-set",
+        name: "Digital Print Men's Casual Sport Cardigan Button Short Sleeve and Long Pants Set",
+        description: "Summer casual set with a regular fit, featuring a button cardigan top and matching long pants for daily wear.",
+        price: 350,
+        image: "assets/digital-print-cardigan-set.avif",
+        alt: "Digital print men's casual sport cardigan button short-sleeve and long pants set"
+      },
+      {
+        id: "mens-retro-ethnic-two-piece-set",
+        name: "Men's Retro Ethnic Style Short Sleeve Shirt and Long Pants Suit",
+        description: "A casual 2-piece set with a retro ethnic-style lapel cardigan top and elastic-waist trousers, suitable for daily commutes and vacations.",
+        price: 350,
+        image: "assets/mens-retro-ethnic-two-piece-set.avif",
+        alt: "Men's retro ethnic-style short-sleeve shirt and long pants 2-piece set"
+      },
+      {
+        id: "womens-watch-bracelet-set",
+        name: "Women's Silicone Watch & Bracelet Set",
+        description: "2-piece silicone set with a square quartz watch, heart-link strap, and analog/digital dial. Elegant for casual or office wear.",
+        price: 60,
+        image: "assets/womens-watch-bracelet-set.avif",
+        alt: "Women's silicone square wristwatch and heart-link bracelet set"
+      },
+      {
+        id: "mens-business-quartz-watches",
+        name: "Men's 2-Piece Business Quartz Watch Set",
+        description: "Two fashionable round-dial quartz watches for daily and formal wear. A gift for birthdays, anniversaries, graduations, and special occasions.",
+        price: 80,
+        image: "assets/mens-business-quartz-watch.avif",
+        alt: "Men's business-style quartz watch set"
+      },
+      {
+        id: "mens-luxurious-fashion-quartz-watch",
+        name: "1pc Luxurious and Fashionable Men's Quartz Watch",
+        description: "Classic round-dial quartz watch with a stylish casual business street-style look and stainless steel strap. An ideal gift for Father's Day, Valentine's Day, Ramadan, birthdays, New Year's, and any special occasion.",
+        price: 120,
+        image: "assets/mens-luxurious-fashion-quartz-watch.avif",
+        alt: "Luxurious and fashionable men's quartz watch with stainless steel strap"
+      },
+      {
+        id: "retro-city-polo-shirt",
+        name: "Retro City Print Polo Shirt",
+        description: "Horizontal city-letter print with a contrast collar, designed for relaxed summer and casual wear.",
+        price: 250,
+        image: "assets/retro-city-polo-shirt.avif",
+        alt: "Retro city-print polo shirt with contrast collar"
+      },
+      {
+        id: "mens-life-rope-knot-tshirt",
+        name: "Men's Life Rope Knot T-Shirt",
+        description: "A casual summer T-shirt featuring a life rope knot design.",
+        price: 100,
+        image: "assets/mens-life-rope-knot-tshirt.avif",
+        alt: "Men's casual summer T-shirt with life rope knot design"
+      },
+      {
+        id: "mens-letter-print-oversized-tshirt",
+        name: "Men's Letter Print Oversized T-Shirt",
+        description: "A loose, oversized short-sleeve tee with a trendy letter print, designed for comfortable casual wear in every season.",
+        price: 110,
+        image: "assets/mens-letter-print-oversized-tshirt.avif",
+        alt: "Men's trendy letter-print loose oversized short-sleeve T-shirt"
+      },
+      {
+        id: "mens-vintage-wildcat-graphic-tshirt",
+        name: "Men's Vintage Wildcat Graphic T-Shirt",
+        description: "A short-sleeve street-style tee with a leaping wildcat silhouette and bold stacked lettering, suitable for everyday outings and gatherings.",
+        price: 125,
+        image: "assets/mens-vintage-wildcat-graphic-tshirt.avif",
+        alt: "Men's vintage leaping wildcat silhouette and bold letter-print T-shirt"
+      },
+      {
+        id: "mens-crew-neck-jogger-set",
+        name: "Men's Crew Neck Long Sleeve T-Shirt and Jogger Pants Set",
+        description: "A breathable, comfortable two-piece sportswear set with a simple crew-neck long-sleeve top and jogger pants for daily sporty casual wear.",
+        price: 350,
+        image: "assets/mens-crew-neck-jogger-set.avif",
+        alt: "Men's crew-neck long-sleeve T-shirt and jogger pants 2-piece set"
+      },
+      {
+        id: "mens-versatile-casual-polo",
+        name: "Men's Versatile Casual Polo Shirt",
+        description: "A summer polo with a lapel collar for daily commutes and casual wear on any occasion.",
+        price: 160,
+        images: [
+          { src: "assets/mens-versatile-polo-1.avif", alt: "Men's versatile casual polo shirt, product view 1" },
+          { src: "assets/mens-versatile-polo-2.avif", alt: "Men's versatile casual polo shirt, product view 2" },
+          { src: "assets/mens-versatile-polo-3.avif", alt: "Men's versatile casual polo shirt, product view 3" }
+        ]
+      },
+      {
+        id: "mens-1898-letter-print-lapel-polo",
+        name: "Men's 1898 Letter Print Lapel Polo",
+        description: "Vintage streetwear short-sleeve polo with an 1898 letter print and No. 23 badge embellishment.",
+        price: 135,
+        image: "assets/mens-1898-letter-print-lapel-polo.avif",
+        alt: "Men's 1898 letter-print lapel polo with No. 23 badge embellishment"
+      },
+      {
+        id: "boss-personalized-comfort-top",
+        name: "Personalized BOSS Commuting and Dating Top",
+        description: "A versatile, skin-friendly top designed for commuting, dating, and multiple everyday scenarios.",
+        price: 121,
+        image: "assets/boss-personalized-comfort-top.avif",
+        alt: "Personalized BOSS comfortable top for commuting and everyday wear"
+      }
+    ];
+
+    const productList = document.getElementById("product-list");
+    const cartItems = document.getElementById("cart-items");
+    const cartCount = document.getElementById("cart-count");
+    const cartTotal = document.getElementById("cart-total");
+    const checkoutButton = document.getElementById("checkout-button");
+    const statusMessage = document.getElementById("status-message");
+    const productById = new Map(products.map(product => [product.id, product]));
+
+    function formatPrice(amount) {
+      return "GH₵ " + amount.toLocaleString("en-GH");
+    }
+
+    function loadCart() {
+      try {
+        const savedCart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (!Array.isArray(savedCart)) {
+          return [];
+        }
+
+        return savedCart.filter(item =>
+          item &&
+          productById.has(item.id) &&
+          Number.isInteger(item.quantity) &&
+          item.quantity > 0 &&
+          item.quantity <= 99
+        );
+      } catch (error) {
+        console.warn("The saved cart could not be read.", error);
+        return [];
+      }
+    }
+
+    let cart = loadCart();
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      } catch (error) {
+        console.warn("The cart could not be saved in this browser.", error);
+        statusMessage.textContent = "Your cart is available for this visit, but could not be saved.";
+      }
+    }
+
+    function renderProducts() {
+      products.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product";
+
+        const imageGallery = document.createElement("div");
+        imageGallery.className = "product-image-gallery";
+        const images = product.images || [{ src: product.image, alt: product.alt }];
+        if (images.length === 1) {
+          imageGallery.classList.add("single");
+        }
+        images.forEach(productImage => {
+          const image = document.createElement("img");
+          image.src = productImage.src;
+          image.alt = productImage.alt;
+          image.loading = "lazy";
+          imageGallery.append(image);
+        });
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.className = "product-description";
+        description.textContent = product.description;
+
+        const bottom = document.createElement("div");
+        bottom.className = "product-bottom";
+
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = formatPrice(product.price);
+
+        const addButton = document.createElement("button");
+        addButton.className = "button add-button";
+        addButton.type = "button";
+        addButton.dataset.productId = product.id;
+        addButton.textContent = "Add to bag";
+        addButton.setAttribute("aria-label", "Add " + product.name + " to bag");
+
+        bottom.append(price, addButton);
+        info.append(name, description, bottom);
+        card.append(imageGallery, info);
+        productList.append(card);
+      });
+    }
+
+    function renderCart() {
+      cartItems.replaceChildren();
+      let total = 0;
+      let itemCount = 0;
+
+      if (cart.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "empty-cart";
+        emptyMessage.textContent = "Your bag is empty. Find something you love in the collection.";
+        cartItems.append(emptyMessage);
+      }
+
+      cart.forEach(item => {
+        const product = productById.get(item.id);
+        if (!product) {
+          return;
+        }
+
+        const lineTotal = product.price * item.quantity;
+        total += lineTotal;
+        itemCount += item.quantity;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const details = document.createElement("div");
+        const name = document.createElement("p");
+        name.className = "cart-item-name";
+        name.textContent = product.name;
+        const price = document.createElement("p");
+        price.className = "cart-item-price";
+        price.textContent = formatPrice(product.price) + " each · " + formatPrice(lineTotal);
+        details.append(name, price);
+
+        const quantityControl = document.createElement("div");
+        quantityControl.className = "quantity-control";
+        quantityControl.setAttribute("aria-label", "Quantity for " + product.name);
+
+        const decrease = document.createElement("button");
+        decrease.className = "quantity-button";
+        decrease.type = "button";
+        decrease.dataset.action = "decrease";
+        decrease.dataset.productId = product.id;
+        decrease.textContent = "−";
+        decrease.setAttribute("aria-label", "Decrease " + product.name + " quantity");
+
+        const quantity = document.createElement("span");
+        quantity.textContent = String(item.quantity);
+        quantity.setAttribute("aria-label", "Quantity " + item.quantity);
+
+        const increase = document.createElement("button");
+        increase.className = "quantity-button";
+        increase.type = "button";
+        increase.dataset.action = "increase";
+        increase.dataset.productId = product.id;
+        increase.textContent = "+";
+        increase.setAttribute("aria-label", "Increase " + product.name + " quantity");
+        increase.disabled = item.quantity >= 99;
+
+        quantityControl.append(decrease, quantity, increase);
+
+        const remove = document.createElement("button");
+        remove.className = "remove-button";
+        remove.type = "button";
+        remove.dataset.action = "remove";
+        remove.dataset.productId = product.id;
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", "Remove " + product.name + " from bag");
+
+        row.append(details, quantityControl, remove);
+        cartItems.append(row);
+      });
+
+      cartCount.textContent = String(itemCount);
+      cartCount.setAttribute("aria-label", itemCount + (itemCount === 1 ? " item" : " items") + " in cart");
+      cartTotal.textContent = formatPrice(total);
+      checkoutButton.disabled = itemCount === 0;
+      saveCart();
+    }
+
+    function addToCart(productId) {
+      const product = productById.get(productId);
+      if (!product) {
+        return;
+      }
+
+      const item = cart.find(cartItem => cartItem.id === productId);
+      if (item) {
+        item.quantity = Math.min(item.quantity + 1, 99);
+      } else {
+        cart.push({ id: productId, quantity: 1 });
+      }
+
+      statusMessage.textContent = product.name + " added to your bag.";
+      renderCart();
+    }
+
+    function updateQuantity(productId, action) {
+      const item = cart.find(cartItem => cartItem.id === productId);
+      if (!item) {
+        return;
+      }
+
+      if (action === "increase") {
+        item.quantity = Math.min(item.quantity + 1, 99);
+      } else if (action === "decrease") {
+        item.quantity -= 1;
+        if (item.quantity <= 0) {
+          cart = cart.filter(cartItem => cartItem.id !== productId);
+        }
+      } else if (action === "remove") {
+        cart = cart.filter(cartItem => cartItem.id !== productId);
+      }
+
+      renderCart();
+    }
+
+    function orderOnWhatsApp() {
+      if (cart.length === 0) {
+        statusMessage.textContent = "Add a product to your bag before placing an order.";
+        return;
+      }
+
+      if (!/^\d{8,15}$/.test(WHATSAPP_PHONE)) {
+        statusMessage.textContent = "Set your WhatsApp number in the page code before taking orders.";
+        return;
+      }
+
+      const lines = cart.map(item => {
+        const product = productById.get(item.id);
+        return product.name + " × " + item.quantity + " — " + formatPrice(product.price * item.quantity);
+      });
+      const total = cart.reduce((sum, item) => {
+        return sum + productById.get(item.id).price * item.quantity;
+      }, 0);
+      const message = [
+        "Hello, I would like to order:",
+        "",
+        ...lines,
+        "",
+        "Total: " + formatPrice(total)
+      ].join("\n");
+      const url = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    productList.addEventListener("click", event => {
+      const button = event.target.closest("[data-product-id]");
+      if (button && productList.contains(button)) {
+        addToCart(button.dataset.productId);
+      }
+    });
+
+    cartItems.addEventListener("click", event => {
+      const button = event.target.closest("[data-action]");
+      if (button && cartItems.contains(button)) {
+        updateQuantity(button.dataset.productId, button.dataset.action);
+      }
+    });
+
+    checkoutButton.addEventListener("click", orderOnWhatsApp);
+    document.getElementById("current-year").textContent = String(new Date().getFullYear());
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
