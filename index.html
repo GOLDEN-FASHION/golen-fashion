@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#11100d">
-  <meta name="description" content="Discover elegant dresses, shoes, bags, and accessories at Golden Fashion.">
+  <meta name="description" content="Shop men's clothing, casual wear, watches, and fashion accessories at Golden Fashion. Browse the collection and order through WhatsApp.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://golden-fashion.github.io/golen-fashion/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Golden Fashion | Style with a golden touch">
-  <meta property="og:description" content="Discover elegant dresses, shoes, bags, and accessories at Golden Fashion.">
+  <meta property="og:description" content="Shop men's clothing, casual wear, watches, and fashion accessories at Golden Fashion. Browse the collection and order through WhatsApp.">
+  <meta property="og:url" content="https://golden-fashion.github.io/golen-fashion/">
   <meta property="og:locale" content="en_GH">
   <title>Golden Fashion | Style with a golden touch</title>
   <style>
@@ -892,7 +893,11 @@
 
       const item = cart.find(cartItem => cartItem.id === productId);
       if (item) {
-        item.quantity = Math.min(item.quantity + 1, 99);
+        if (item.quantity >= 99) {
+          statusMessage.textContent = "You can add up to 99 of " + product.name + ".";
+          return;
+        }
+        item.quantity += 1;
       } else {
         cart.push({ id: productId, quantity: 1 });
       }
@@ -909,13 +914,18 @@
 
       if (action === "increase") {
         item.quantity = Math.min(item.quantity + 1, 99);
+        statusMessage.textContent = productById.get(productId).name + " quantity increased.";
       } else if (action === "decrease") {
         item.quantity -= 1;
         if (item.quantity <= 0) {
           cart = cart.filter(cartItem => cartItem.id !== productId);
+          statusMessage.textContent = productById.get(productId).name + " removed from your bag.";
+        } else {
+          statusMessage.textContent = productById.get(productId).name + " quantity decreased.";
         }
       } else if (action === "remove") {
         cart = cart.filter(cartItem => cartItem.id !== productId);
+        statusMessage.textContent = productById.get(productId).name + " removed from your bag.";
       }
 
       renderCart();
