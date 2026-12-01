@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ruthsame999.github.io/golden-fashion/sitemap.xml
+Sitemap: https://golden-fashion.github.io/golen-fashion/sitemap.xml
